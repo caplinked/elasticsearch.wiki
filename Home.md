@@ -4,31 +4,37 @@ Welcome to the elasticsearch wiki!
 
 create a backup:
 
-curl -XPUT 'http://localhost:9200/_snapshot/backup1' -d '{
-    "type": "s3",
-    "settings": {
-        "bucket": "caplinked-elasticsearch-backups",
-        "region": "us-west"
-    }
-}'
+`curl -XPUT 'http://localhost:9200/_snapshot/backup1' -d '{`
+    `"type": "s3",`
+    `"settings": {`
+        `"bucket": "caplinked-elasticsearch-backups",`
+        `"region": "us-west"`
+    `}`
+`}'`
 
 #Manually rerouting unassigned shards in case of 'red' cluster state
 
-curl XPOST -s 'http://localhost:9200/_cluster/reroute?pretty=true' -d '{ "commands" : [ { "allocate" : {
-              "index" : "INDEX OF SHARD THAT NEEDS TO BE ASSIGNED",
-              "shard" : SHARD_NUMBER_INTEGER_VALUE , "node" :
-              "NODE_NAME_TO_ASSIGN_SHARD_TO", "allow_primary" : 1 } 
-        }
-    ]
+first find list of unassigned shards by looking at cluster state and searching for 'UNASSIGNED'
 
-}'
+`curl -XGET http://localhost:9200/_cluster/state?pretty=true `
+
+then you manually have to assign each unassigned shard.
+
+`curl XPOST -s 'http://localhost:9200/_cluster/reroute?pretty=true' -d '{ "commands" : [ { "allocate" : {`
+              `"index" : "INDEX OF SHARD THAT NEEDS TO BE ASSIGNED",`
+              `"shard" : SHARD_NUMBER_INTEGER_VALUE , "node" :`
+              `"NODE_NAME_TO_ASSIGN_SHARD_TO", "allow_primary" : 1 } `
+        `}`
+    `]`
+
+`}'`
 
 #Cluster Health
 
-curl -XGET http://localhost:9200/_cluster/health
+`curl -XGET http://localhost:9200/_cluster/health`
 
 #Look at data numbers on indexes
 
-curl localhost:9200/_cat/indices
+`curl localhost:9200/_cat/indices`
 
-curl localhost:9200/_cat/health
+`curl localhost:9200/_cat/health`
