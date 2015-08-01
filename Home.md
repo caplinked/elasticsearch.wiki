@@ -2,7 +2,7 @@ Welcome to the elasticsearch wiki!
 
 # Useful Commands
 
-create a backup:
+create a backup- this uses the aws-cloud plugin i've had trouble with.  not entirely recommended:
 
 `curl -XPUT 'http://localhost:9200/_snapshot/backup1' -d '{`
     `"type": "s3",`
