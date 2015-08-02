@@ -38,3 +38,24 @@ then you manually have to assign each unassigned shard.
 `curl localhost:9200/_cat/indices`
 
 `curl localhost:9200/_cat/health`
+
+# Create backups
+
+first create the repository
+
+
+`
+curl -XPUT 'http://localhost:9200/_snapshot/cl-es-backups' -d '{
+    "type": "s3",
+    "settings": {
+        "bucket": "caplinked-elasticsearch-backups",
+        "region": "us-west-2"
+    }
+}'
+`
+
+then create the actual snapshot, snapshot name must be unique
+
+`
+ curl -XPUT 'http://localhost:9200/_snapshot/cl-es-backups/snapshot_2?wait_for_completion=true'
+`
