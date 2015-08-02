@@ -45,7 +45,7 @@ curl XPOST -s 'http://localhost:9200/_cluster/reroute?pretty=true' -d '{ "comman
 
 # Create backups
 
-first create the repository
+first create the repository, the user's access key must be provided in the stack json. look at the elasticserach aws-cloud plugin for examples, or the smithers environment's stack settings.
 
 
 `
