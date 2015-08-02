@@ -4,13 +4,15 @@ Welcome to the elasticsearch wiki!
 
 create a backup- this uses the aws-cloud plugin i've had trouble with.  not entirely recommended:
 
-`curl -XPUT 'http://localhost:9200/_snapshot/backup1' -d '{`
+`
+curl -XPUT 'http://localhost:9200/_snapshot/backup1' -d '{`
     `"type": "s3",`
     `"settings": {`
         `"bucket": "caplinked-elasticsearch-backups",`
         `"region": "us-west"`
     `}`
-`}'`
+`}'
+`
 
 #Manually rerouting unassigned shards in case of 'red' cluster state
 
@@ -20,14 +22,16 @@ first find list of unassigned shards by looking at cluster state and searching f
 
 then you manually have to assign each unassigned shard.
 
-`curl XPOST -s 'http://localhost:9200/_cluster/reroute?pretty=true' -d '{ "commands" : [ { "allocate" : {`
+`
+curl XPOST -s 'http://localhost:9200/_cluster/reroute?pretty=true' -d '{ "commands" : [ { "allocate" : {`
               `"index" : "INDEX OF SHARD THAT NEEDS TO BE ASSIGNED",`
               `"shard" : SHARD_NUMBER_INTEGER_VALUE , "node" :`
               `"NODE_NAME_TO_ASSIGN_SHARD_TO", "allow_primary" : 1 } `
         `}`
     `]`
 
-`}'`
+`}'
+`
 
 #Cluster Health
 
